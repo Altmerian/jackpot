@@ -16,8 +16,15 @@ public class BetPublishingService {
     private final BetMapper betMapper;
     private final BetMessageProducer betMessageProducer;
     private final JackpotService jackpotService;
+    private final ContributionService contributionService;
 
     public String publish(BetRequest request) {
+
+        if (contributionService.isBetContributed(request.betId(), request.jackpotId())) {
+            log.debug("Bet {} already contributed for jackpot {}", request.betId(), request.jackpotId());
+            return request.betId();
+        }
+
         jackpotService.getRequired(request.jackpotId());
         Bet bet = betMapper.toAvro(request);
         betMessageProducer.publish(bet);

@@ -59,4 +59,8 @@ public class ContributionService {
                 result.updatedPool(),
                 effectiveRate);
     }
+
+    public boolean isBetContributed(String betId, String jackpotId) {
+        return contributionRepository.findByBetIdAndJackpotId(betId, jackpotId).isPresent();
+    }
 }
